@@ -4,6 +4,7 @@ __pycache__
 *.pyo
 *.pyd
 *prompt.md
+*.bak
 
 creds/
 venv/
