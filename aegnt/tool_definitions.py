@@ -618,10 +618,11 @@ def extract_ingredients_from_item_name(item_name: str) -> set[str]:
         "grapes": ["grapes", "angoor"]
     }
     
-    # Check for ingredient keywords in the item name
+    # Match whole words/phrases only: substring matching would turn
+    # "steak" into tea and "eggplant" into eggs.
     for ingredient, keywords in ingredient_keywords.items():
         for keyword in keywords:
-            if keyword in item_name:
+            if re.search(r"\b" + re.escape(keyword) + r"\b", item_name):
                 ingredients.add(ingredient)
                 break
     
@@ -1141,7 +1142,8 @@ def _analyze_subscriptions(transactions: list) -> list:
                 min_amount = min(unique_amounts)
                 max_amount = max(unique_amounts)
                 
-                if max_amount > min_amount * 1.1:  # 10% increase threshold
+                # Guard min_amount > 0: a 0 charge (trial/refund) would divide by zero below.
+                if min_amount > 0 and max_amount > min_amount * 1.1:  # 10% increase threshold
                     insights.append({
                         "type": "subscription_price_increase",
                         "merchant": merchant,
@@ -1185,7 +1187,8 @@ def _analyze_category_trends(transactions: list) -> list:
                 recent_avg = sum(amounts[-2:]) / 2
                 older_avg = sum(amounts[:-2]) / max(1, len(amounts) - 2) if len(amounts) > 2 else amounts[0]
                 
-                if recent_avg > older_avg * 1.25:  # 25% increase
+                # Guard older_avg > 0: a zero-spend older period would divide by zero below.
+                if older_avg > 0 and recent_avg > older_avg * 1.25:  # 25% increase
                     insights.append({
                         "type": "category_spending_increase",
                         "category": category,
