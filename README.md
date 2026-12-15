@@ -40,8 +40,8 @@ Aegis consists of three main components working together:
 ```
 project-aegis/
 ├── README.md                     # This file - global overview
-├── USE_CASES.md                  # Comprehensive use cases and user scenarios
-├── SETUP.md                      # Quick setup guide
+├── docs/USE_CASES.md                  # Comprehensive use cases and user scenarios
+├── docs/SETUP.md                      # Quick setup guide
 │
 ├── backend/                      # FastAPI backend service
 │   ├── README.md                 # Backend-specific documentation
@@ -110,7 +110,7 @@ npm start
 # Open http://localhost:3000 to test the platform
 ```
 
-**📖 For detailed setup instructions, see [SETUP.md](SETUP.md)**
+**📖 For detailed setup instructions, see [docs/SETUP.md](docs/SETUP.md)**
 
 ## 📚 Documentation
 
@@ -120,9 +120,9 @@ npm start
 - **[Frontend Documentation](aegis-frontend/README.md)** - React Native mobile app setup and features
 
 ### User Documentation
-- **[Use Cases & User Scenarios](USE_CASES.md)** - Comprehensive guide to platform capabilities and user workflows
-- **[API Test Commands](API_TEST_COMMANDS.md)** - Sample API calls and testing procedures
-- **[Setup Guide](SETUP.md)** - Quick setup instructions for development
+- **[Use Cases & User Scenarios](docs/USE_CASES.md)** - Comprehensive guide to platform capabilities and user workflows
+- **[API Test Commands](docs/API_TEST_COMMANDS.md)** - Sample API calls and testing procedures
+- **[Setup Guide](docs/SETUP.md)** - Quick setup instructions for development
 
 ## 🔧 Development Workflow
 
@@ -255,4 +255,4 @@ This project is part of the Aegis Financial Assistant platform. See individual c
 ---
 
 **🚀 Ready to transform your financial management experience?**  
-Start with the [Setup Guide](SETUP.md) or explore the [Use Cases](USE_CASES.md) to understand the full potential of Aegis Financial Assistant.
+Start with the [Setup Guide](docs/SETUP.md) or explore the [Use Cases](docs/USE_CASES.md) to understand the full potential of Aegis Financial Assistant.
