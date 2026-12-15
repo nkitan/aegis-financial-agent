@@ -8,16 +8,13 @@ Aegis Financial Assistant is a comprehensive financial management ecosystem that
 
 ### Key Capabilities
 - 📸 **Smart Receipt Processing**: OCR-powered receipt scanning with automatic categorization
-- 🚀 **Ability to scan crumpled receipts in mulitple languages, payment app screenshots and handwritted bills**
+- 🚀 **Ability to scan crumpled receipts in multiple languages, payment app screenshots and handwritten bills**
 - 🧠 **AI Financial Analysis**: Natural language queries for spending insights, trends and planning
 - 🔔 **Proactive Monitoring**: Automated alerts for subscription changes, duplicate charges, spending patterns and opportunities in the market.
 - 🍳 **Domain specific Intelligence**: Smart meal suggestions based on grocery purchases, smart saving plans based on pattern recognition
 - **Smart subscription manager** tracks recurring subscriptions and payments and guides users to reduce spending
 - 💳 **Google Wallet Integration**: Digital passes for budgets, shopping lists, and warranty tracking
 - 📅 **Calendar Integration**: Automated reminders for warranties and payment due dates
-
-### Features in development
-- 
 
 ## 🏗️ Architecture
 
@@ -28,9 +25,9 @@ Aegis consists of three main components working together:
 │                 │    │                 │    │                 │
 │  Frontend Apps  │◄──►│   Aegis Agent   │◄──►│ Backend Service │
 │                 │    │    (Aegnt)      │    │                 │
-│  • React Native │    │                 │    │ • FastAPI       │
+│  • Mobile app   │    │                 │    │ • FastAPI       │
 │  • Web Test UI  │    │ • Multi-Agent   │    │ • Firebase      │
-│  • Mobile App   │    │ • AI Analysis   │    │ • OCR Service   │
+│    (planned)    │    │ • AI Analysis   │    │ • OCR Service   │
 │                 │    │ • Tool Execution│    │ • Integrations  │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
@@ -60,17 +57,16 @@ project-aegis/
 │   ├── config.py                 # Agent configuration
 │   └── requirements.txt          # Python dependencies
 │
-├── aegis-frontend/               # React Native mobile application
-│   ├── README.md                 # Frontend documentation
-│   ├── app.json                  # Expo configuration
-│   ├── package.json              # Node.js dependencies
-│   └── app/                      # React Native screens and components
-│
 ├── test-ui/                      # Web-based testing interface
 │   ├── index.html                # Simple web UI for testing
+│   ├── server.js                 # Static/dev server (`npm start`)
 │   └── package.json              # Web UI dependencies
 │
-└── sample_receipts/              # Sample receipt images for testing
+├── test-client/                  # Small Node.js API test client
+├── google-wallet-codelab/        # Google Wallet integration notes from the codelab
+│
+└── sample_reciepts/              # Sample receipt images for testing (local-only, gitignored;
+                                  # create the directory with your own fixtures)
 ```
 
 ## 🚀 Quick Start
@@ -117,7 +113,7 @@ npm start
 ### Component Documentation
 - **[Backend Documentation](backend/README.md)** - FastAPI service setup, API endpoints, and configuration
 - **[Agent Documentation](aegnt/README.md)** - AI agent architecture, tools, and capabilities  
-- **[Frontend Documentation](aegis-frontend/README.md)** - React Native mobile app setup and features
+- **[Frontend Requirements](docs/frontend.md)** - React Native (Expo) mobile app UI/UX spec and API contract (the mobile app itself is planned, not yet in this repo)
 
 ### User Documentation
 - **[Use Cases & User Scenarios](docs/USE_CASES.md)** - Comprehensive guide to platform capabilities and user workflows
@@ -141,16 +137,19 @@ npm start
    ```bash
    cd test-ui && npm start
    ```
-4. **Start Frontend**:
-    ```bash
-    cd frontend && npx expo start
-    ```
+4. **Mobile frontend**: planned (React Native / Expo) — see
+   [docs/frontend.md](docs/frontend.md) for the spec; there is no frontend
+   app directory in this repo yet.
 
 ### Testing the Platform
 - **Test UI**: http://localhost:3000
 - **Backend API Docs**: http://localhost:8000/docs
 - **Agent Health Check**: http://localhost:8001/health*
-- **Frontend Homepage**
+- **Automated tests** (agent, requires the API keys in `aegnt/README.md`; tests skip when a key is unset):
+  ```bash
+  cd aegnt && python -m pytest tests/
+  ```
+  Backend test commands are documented in [backend/README.md](backend/README.md).
 
 ## 🎯 Core Features Demo
 
@@ -159,7 +158,7 @@ npm start
 # Upload a receipt photo
 curl -X POST http://localhost:8000/api/v1/transactions/process \
   -H "Authorization: Bearer your-token" \
-  -F "file=@sample_receipts/grocery.jpg" \
+  -F "file=@sample_reciepts/grocery.jpg" \
   -F "user_id=test-user"
 ```
 
@@ -250,7 +249,7 @@ Each component requires specific environment variables for production:
 
 ## 📄 License
 
-This project is part of the Aegis Financial Assistant platform. See individual component licenses for specific terms.
+Apache-2.0 — see [LICENSE](LICENSE).
 
 ---
 
