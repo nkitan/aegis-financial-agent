@@ -34,7 +34,7 @@ curl -X POST "http://localhost:8000/api/v1/transactions/process" \
 # Example with sample receipt
 curl -X POST "http://localhost:8000/api/v1/transactions/process" \
   -H "Authorization: Bearer test_token" \
-  -F "file=@/home/user/Work/project-aegis/sample_reciepts/picture_1.jpg"
+  -F "file=@sample_reciepts/picture_1.jpg"
 
 # Example with UPI transaction screenshot
 curl -X POST "http://localhost:8000/api/v1/transactions/process" \
@@ -554,7 +554,7 @@ This comprehensive test suite covers all major functionality in the Project Aegi
 #### File Upload Issues
 - **Problem**: Receipt processing fails with file errors
   - **Solution**: Ensure the file path is correct and the image format is supported (JPG, PNG).
-  - **Example**: Use absolute paths like `/home/user/Work/project-aegis/sample_reciepts/picture_1.jpg`
+  - **Example**: Use a path to the image like `sample_reciepts/picture_1.jpg` (relative to the repo root; sample receipts are local-only fixtures, not tracked in git)
 
 #### Service Connectivity Issues
 - **Problem**: Connection refused errors
