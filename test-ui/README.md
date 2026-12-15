@@ -77,10 +77,10 @@ You can modify the API endpoints and authentication in the configuration section
 ## Sample Test Data
 
 ### Receipt Images
-Use the sample receipts from your project:
+Use the sample receipts from your project (local-only fixtures, not tracked in git), relative to the repo root:
 ```
-/home/user/Work/project-aegis/sample_reciepts/picture_1.jpg
-/home/user/Work/project-aegis/sample_reciepts/picture_2.jpg
+sample_reciepts/picture_1.jpg
+sample_reciepts/picture_2.jpg
 ```
 
 ### Sample Finance Questions
