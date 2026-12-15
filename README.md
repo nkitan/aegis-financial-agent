@@ -145,9 +145,13 @@ npm start
 - **Test UI**: http://localhost:3000
 - **Backend API Docs**: http://localhost:8000/docs
 - **Agent Health Check**: http://localhost:8001/health*
-- **Automated tests** (agent, requires the API keys in `aegnt/README.md`; tests skip when a key is unset):
+- **Automated tests**:
   ```bash
-  cd aegnt && python -m pytest tests/
+  cd aegnt && python -m pytest tests/test_pure_logic.py  # hermetic: pure transaction/ingredient
+                                                     # helpers, no keys, network, or backend
+  cd aegnt && python -m pytest tests/                    # full suite: the agent tests additionally
+                                                     # need the deps + API keys in aegnt/README.md
+                                                     # (the recipe test skips without its key)
   ```
   Backend test commands are documented in [backend/README.md](backend/README.md).
 
