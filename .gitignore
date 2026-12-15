@@ -2,3 +2,16 @@
 # Firebase
 /test-client/.env
 google-wallet-codelab/
+
+# Secrets / local credentials (never commit; backend/creds/ holds real
+# service-account keys and must stay local-only)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+creds/
+
+# Local-only test fixtures and reference downloads
+sample_reciepts/
+backend/GoogleWalletAPI.json
