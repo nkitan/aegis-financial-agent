@@ -1,0 +1,6 @@
+[submodule "aegnt/adk-samples"]
+	path = aegnt/adk-samples
+	url = https://github.com/google/adk-samples.git
+[submodule "backend/rest-samples"]
+	path = backend/rest-samples
+	url = https://github.com/google-wallet/rest-samples.git
