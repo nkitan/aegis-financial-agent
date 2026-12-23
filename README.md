@@ -69,6 +69,17 @@ project-aegis/
                                   # create the directory with your own fixtures)
 ```
 
+### Authentication & CORS notes
+
+- Set `GOOGLE_APPLICATION_CREDENTIALS` to a Firebase service-account JSON path
+  for token verification.
+- Requests without a valid Firebase ID token are rejected with `401`. For local
+  demos only, set `ALLOW_DEV_AUTH_BYPASS=true` to opt into the development
+  fallback user (never enable this in production).
+- `CORS_ORIGINS` is a comma-separated allowlist of browser origins; the default
+  permits local dev servers on ports 3000/5173. Use `"*"` only for isolated local
+  testing (credentials are disabled automatically when `"*"` is present).
+
 ## 🚀 Quick Start
 
 ### Prerequisites

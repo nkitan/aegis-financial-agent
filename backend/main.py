@@ -16,11 +16,12 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json"
 )
 
-# Add CORS middleware
+# Add CORS middleware using explicit origins from configuration.
+cors_origins = settings.cors_origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, replace with specific origins
-    allow_credentials=True,
+    allow_origins=cors_origins,
+    allow_credentials="*" not in cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -47,3 +48,10 @@ app.include_router(tasks.router, prefix=settings.API_V1_STR, tags=["tasks"])
 @app.get("/")
 def read_root():
     return {"message": "Welcome to Project Aegis Backend"}
+
+
+def health_check():
+    return {"status": "ok"}
+
+
+app.add_api_route("/health", health_check, methods=["GET"])

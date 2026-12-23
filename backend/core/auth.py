@@ -1,4 +1,5 @@
 
+import os
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from firebase_admin import auth, credentials
@@ -13,28 +14,40 @@ firebase_admin.initialize_app(cred)
 
 security = HTTPBearer(auto_error=False)
 
+
+def _dev_auth_bypass_enabled() -> bool:
+    return os.getenv("ALLOW_DEV_AUTH_BYPASS", "").strip().lower() in {"1", "true", "yes", "on"}
+
+
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> User:
-    # TEMPORARY HACKATHON FIX: Skip authentication validation
-    # In production, you should validate the Firebase ID token properly
-    
     if credentials:
         try:
             token = credentials.credentials
             decoded_token = auth.verify_id_token(token)
             return User(
-                uid=decoded_token['uid'],
-                email=decoded_token['email'],
-                display_name=decoded_token.get('name'),
-                id_token=token
+                uid=decoded_token["uid"],
+                email=decoded_token["email"],
+                display_name=decoded_token.get("name"),
+                id_token=token,
             )
-        except auth.InvalidIdTokenError:
-            # Fall through to default user for hackathon
-            pass
-    
-    # Return a default test user for hackathon purposes
+        except Exception:
+            if not _dev_auth_bypass_enabled():
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Invalid or expired authentication token",
+                    headers={"WWW-Authenticate": "Bearer"},
+                )
+    elif not _dev_auth_bypass_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # Explicit opt-in only for local development/hackathon demos.
     return User(
-        uid="vg21F4xzYJdg5yikFrEDAotLqli1",  # Default test user ID
+        uid="dev-user",
         email="test@user.com",
         display_name="Test User",
-        id_token="hackathon_bypass_token"
+        id_token="dev-bypass-token",
     )
